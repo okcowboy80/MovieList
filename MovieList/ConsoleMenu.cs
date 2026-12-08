@@ -14,6 +14,46 @@ public class ConsoleMenu
         _storage = movieStorage;
     }
 
+    public void Run()
+    {
+        while (true)
+        {
+            ShowMenu();
+            int input = ReadInt("Choose an option (1-6): ", 1, 6);
+
+            try
+            {
+                switch (input)
+                {
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 4:
+                    case 5:
+                        Console.WriteLine("Coming soon.");
+                        break;
+                    case 6:
+                        Console.WriteLine("Goodbye!");
+                        return;
+                }
+
+            }
+            catch (ArgumentException ex)
+            {
+                Console.WriteLine($"Error: {ex.Message}");
+            }
+            catch (InvalidOperationException ex)
+            {
+                Console.WriteLine($"Error: {ex.Message}" );
+            }
+            catch (KeyNotFoundException ex)
+            {
+                Console.WriteLine($"Error: {ex.Message}");
+            }
+        }
+        
+    }
+
     private string ReadRequiredText(string prompt)
     {
         while(true)
@@ -94,5 +134,17 @@ public class ConsoleMenu
                 Console.WriteLine("Please enter a whole number.");
             }
         }
+    }
+
+    private void ShowMenu()
+    {
+        Console.WriteLine();
+        Console.WriteLine("=== Movie List ===");
+        Console.WriteLine("1. Add a movie");
+        Console.WriteLine("2. List all movies");
+        Console.WriteLine("3. Search by title");
+        Console.WriteLine("4. Remove a movie");
+        Console.WriteLine("5. Mark a movie as watched");
+        Console.WriteLine("6. Exit");
     }
 }
