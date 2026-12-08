@@ -26,7 +26,11 @@ public class ConsoleMenu
                 switch (input)
                 {
                     case 1:
+                        AddMovie();
+                        break;
                     case 2:
+                        ListMovies();
+                        break;
                     case 3:
                     case 4:
                     case 5:
@@ -52,6 +56,34 @@ public class ConsoleMenu
             }
         }
         
+    }
+
+    private void AddMovie()
+    {
+        int maxYear = DateTime.Now.Year + 5;
+        string title = ReadRequiredText("Title: ");
+        int year = ReadInt($"Year (1888-{maxYear}): ", 1888, maxYear);
+        string? genre = ReadOptionalText("Genre (optional, press Enter to skip): ");
+        Movie addedMovie = _collection.Add(title, year, genre);
+        _storage.Save(_collection.GetAll());
+        Console.WriteLine($"Added {addedMovie}");
+    }
+
+    private void ListMovies()
+    {
+        IReadOnlyList<Movie> allMovies = _collection.GetAll();
+        if(!allMovies.Any())
+        {
+            Console.WriteLine("No movies yet. Choose 1 to add one.");
+            return;
+        }
+        int moviesCount = allMovies.Count;
+        int moviesWatchedCount = allMovies.Count(m => m.IsWatched);
+        Console.WriteLine($"Your movies ({moviesCount} total, {moviesWatchedCount} watched):");
+        foreach(var movie in allMovies)
+        {
+            Console.WriteLine(movie);
+        }
     }
 
     private string ReadRequiredText(string prompt)
