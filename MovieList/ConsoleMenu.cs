@@ -32,6 +32,8 @@ public class ConsoleMenu
                         ListMovies();
                         break;
                     case 3:
+                        SearchMovies();
+                        break;
                     case 4:
                     case 5:
                         Console.WriteLine("Coming soon.");
@@ -81,6 +83,32 @@ public class ConsoleMenu
         int moviesWatchedCount = allMovies.Count(m => m.IsWatched);
         Console.WriteLine($"Your movies ({moviesCount} total, {moviesWatchedCount} watched):");
         foreach(var movie in allMovies)
+        {
+            Console.WriteLine(movie);
+        }
+    }
+
+    private void SearchMovies()
+    {
+        string searchTerm = ReadRequiredText("Search for: ");
+        IReadOnlyList<Movie> allMovies = _collection.GetAll();
+
+        if (!allMovies.Any())
+        {
+            Console.WriteLine("No movies yet. Choose 1 to add one.");
+            return;
+        }
+     
+        IReadOnlyList<Movie> result = _collection.Search(searchTerm);
+        
+        if (result.Count == 0)
+        {
+            Console.WriteLine($"No movies found matching \"{searchTerm}\".");
+            return;
+        }
+        
+        Console.WriteLine($"Found {result.Count} movie(s):");
+        foreach(var movie in result)
         {
             Console.WriteLine(movie);
         }
