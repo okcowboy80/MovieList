@@ -35,6 +35,8 @@ public class ConsoleMenu
                         SearchMovies();
                         break;
                     case 4:
+                        RemoveMovie();
+                        break;
                     case 5:
                         Console.WriteLine("Coming soon.");
                         break;
@@ -112,6 +114,28 @@ public class ConsoleMenu
         {
             Console.WriteLine(movie);
         }
+    }
+
+    private void RemoveMovie()
+    {
+        if(_collection.GetAll().Count == 0)
+        {
+            Console.WriteLine("No movies to remove.");
+            return;
+        }
+        ListMovies();
+        int id = ReadInt("Enter the ID to remove: ", 1, int.MaxValue);
+        string answer = ReadRequiredText($"Are you sure you want to remove movie #{id}? (y/n): ");
+        if(!(answer.Equals("Y", StringComparison.OrdinalIgnoreCase) || answer.Equals("Yes", StringComparison.OrdinalIgnoreCase)))
+        {
+            Console.WriteLine("Cancelled.");
+            return;
+        }
+       
+        Movie removedMovie = _collection.Remove(id);
+        _storage.Save(_collection.GetAll());
+        Console.WriteLine($"Removed {removedMovie}");
+
     }
 
     private string ReadRequiredText(string prompt)
