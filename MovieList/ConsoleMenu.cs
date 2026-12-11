@@ -38,7 +38,7 @@ public class ConsoleMenu
                         RemoveMovie();
                         break;
                     case 5:
-                        Console.WriteLine("Coming soon.");
+                        MarkMovieWatched();
                         break;
                     case 6:
                         Console.WriteLine("Goodbye!");
@@ -136,6 +136,30 @@ public class ConsoleMenu
         _storage.Save(_collection.GetAll());
         Console.WriteLine($"Removed {removedMovie}");
 
+    }
+
+    private void MarkMovieWatched()
+    {
+        IReadOnlyList<Movie> movies = _collection.GetAll();
+        if (movies.Count == 0)
+        {
+            Console.WriteLine("No movies to mark.");
+            return;
+        }
+
+        bool allWatched = movies.All(m => m.IsWatched);
+        if (allWatched)
+        {
+            Console.WriteLine("All your movies are already watched.");
+            return;
+        }
+
+        ListMovies();
+        int id = ReadInt("Enter the ID to mark as watched: ", 1, int.MaxValue);
+        Movie markedMovie = _collection.MarkAsWatched(id);
+        _storage.Save(_collection.GetAll());
+        Console.WriteLine($"Marked as watched: {markedMovie}");
+        
     }
 
     private string ReadRequiredText(string prompt)
